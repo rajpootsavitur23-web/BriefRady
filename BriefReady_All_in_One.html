@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BriefReady | All-in-One Hackathon MVP</title>
+<style>
+:root{--navy:#18364d;--teal:#16827f;--ink:#233746;--muted:#6e7f8c;--line:#dfe7ec;--bg:#f4f7f9;--white:#fff;--green:#e9f7ef;--amber:#fff4df;--red:#fff0ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 Arial, sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:17px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.3px}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#b9d9dd;font-weight:600}
+.tag{border:1px solid #648095;border-radius:30px;padding:6px 10px;font-size:11px;color:#e4f0f2}
+main{max-width:1180px;margin:26px auto;padding:0 18px}.hero{margin-bottom:20px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{margin:4px 0;font-size:29px;color:var(--navy)}.hero p{margin:0;color:var(--muted)}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.navbtn,.btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 13px;border-radius:8px;font-weight:700;cursor:pointer}.navbtn.active,.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #19364a08}.grid{display:grid;grid-template-columns: .9fr 1.1fr;gap:16px}.panel h2{font-size:16px;color:var(--navy);margin:0 0 12px}.panel h3{font-size:13px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px}label{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#5c7180;margin:0 0 7px}
+textarea,input{font:inherit;border:1px solid #ccd9e1;border-radius:8px;padding:11px;width:100%;outline:none}textarea:focus,input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #16827f18}textarea{min-height:220px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sample{background:#eef4f6;border:0;border-radius:20px;padding:6px 9px;margin:3px;cursor:pointer;color:#345}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.metric{background:#f7fafb;border:1px solid var(--line);border-radius:9px;padding:10px}.metric b{font-size:22px;display:block;color:var(--navy)}.metric span{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.item{border:1px solid var(--line);border-radius:9px;padding:11px;margin:8px 0}.itemtop{display:flex;justify-content:space-between;gap:8px}.status{font-size:9px;font-weight:800;text-transform:uppercase;padding:4px 7px;border-radius:20px;height:max-content}.confirmed{background:var(--green);color:#267448}.unclear{background:var(--amber);color:#946100}.missing{background:var(--red);color:#b34b3d}.evidence{background:#f5f8fa;border-left:3px solid #9bb3c2;padding:7px;margin-top:8px;font-size:11px;color:#536b7a}
+.hidden{display:none!important}.resulttabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}.resulttabs button{border:0;background:#f0f4f6;padding:7px 10px;border-radius:7px;cursor:pointer;font-weight:700;color:#536b78}.resulttabs button.active{background:#dff1ef;color:#126b68}
+.check{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #edf1f3;padding:9px 0}.check input{width:auto;margin-top:4px;accent-color:var(--teal)}.question{padding:10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;font-size:12px}.priority{color:#a46b13;font-weight:800;font-size:10px;margin-right:8px}
+.briefedit{min-height:300px}.docsection{padding:12px 0;border-bottom:1px solid var(--line)}.docsection:last-child{border:0}.docsection h3{color:var(--teal);font-size:14px}.docsection ul{margin:6px 0;padding-left:20px}.note{background:#f0f6f7;border:1px solid #dce9eb;padding:11px;border-radius:8px;font-size:12px}.warn{background:#fff7e8;border:1px solid #f0dfb8;padding:11px;border-radius:8px;font-size:12px}
+footer{text-align:center;color:#93a0a9;font-size:10px;margin:24px 0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.hero h1{font-size:24px}}
+@media print{header,nav,.actions,.no-print{display:none!important}body{background:white}.panel{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0}.hidden{display:block!important}}
+</style></head>
+<body>
+<header><div class="brand">BriefReady<small>A CLEARER START TO EVERY CLIENT PROJECT</small></div><div class="tag">BUILDWITHPROMPTS HACKATHON · AGENTIC AI</div></header>
+<main>
+<section class="hero"><div class="eyebrow">ROUND 2 · FUNCTIONAL PRODUCT MVP</div><h1>Turn client requests into clear project briefs.</h1><p>Paste a request, review what is known, identify open decisions, then prepare a brief and questions.</p></section>
+<nav class="no-print">
+<button class="navbtn active" data-page="app">Live application</button>
+<button class="navbtn" data-page="features">Features</button>
+<button class="navbtn" data-page="architecture">Architecture</button>
+<button class="navbtn" data-page="changes">Changes from Round 1</button>
+<button class="navbtn" data-page="testing">Testing record</button>
+<button class="navbtn" data-page="roadmap">Roadmap & submission</button>
+</nav>
+<section id="page-app">
+<div class="grid">
+<div class="panel"><h2>01 · Original client request</h2><label for="request">Paste the message here</label><textarea id="request" placeholder="Example: We need a modern website for our bakery as soon as possible. It should have a menu and online ordering."></textarea><p class="muted">The original wording stays visible. Avoid pasting passwords or sensitive personal data.</p>
+<div class="actions"><button class="btn primary" id="analyze">Review project request</button><button class="btn" id="clear">Clear</button></div>
+<p><b class="muted">Try a sample:</b><br><button class="sample" data-sample="website">Bakery website</button><button class="sample" data-sample="app">Fitness app</button><button class="sample" data-sample="design">Brand design</button></p>
+<div class="note">Privacy: this single-file demo analyses text locally in your browser. It does not send the request to a server or AI provider.</div></div>
+<div class="panel"><h2>02 · Review workspace</h2><div class="metrics"><div class="metric"><b id="cCount">—</b><span>Confirmed</span></div><div class="metric"><b id="uCount">—</b><span>Unclear</span></div><div class="metric"><b id="mCount">—</b><span>Missing</span></div></div>
+<div class="resulttabs"><button class="active" data-result="requirements">Requirements</button><button data-result="brief">Editable brief</button><button data-result="checklist">Checklist</button><button data-result="questions">Client questions</button></div>
+<div id="requirements"><p class="muted">Your review will appear here. Paste a request and select Review project request.</p></div>
+<div id="brief" class="hidden"><p class="muted">Run a review to create the draft brief.</p></div>
+<div id="checklist" class="hidden"><p class="muted">Your deliverables checklist will appear here.</p></div>
+<div id="questions" class="hidden"><p class="muted">Clarification questions will appear here.</p></div>
+<div class="actions"><button class="btn" id="copyBrief">Copy brief</button><button class="btn" id="copyQuestions">Copy questions</button><button class="btn" id="export">Export review .txt</button></div>
+</div></div></section>
+<section id="page-features" class="hidden panel">
+<h2>Feature list · current MVP</h2><div class="docsection"><h3>Implemented in this HTML demo</h3><ul><li>Single client request input; original wording remains visible.</li><li>Rule-based extraction of project type, goal, features, deliverables, deadline, budget, assets, platform, acceptance criteria and responsibilities.</li><li>Confirmed / Unclear / Missing labels with source phrase evidence when found.</li><li>Vague-term detection for words such as modern, simple, premium, ASAP and quickly.</li><li>Editable project brief with unresolved fields marked “To be confirmed”.</li><li>Deliverables checklist with interactive checkboxes.</li><li>Prioritised clarification questions.</li><li>Copy brief, copy questions and export a text file.</li></ul></div><div class="warn"><b>Scope honesty:</b> the current one-file version uses deterministic browser-side rules. It is not connected to an LLM and should not be described as a deployed AI agent. It is a demonstrable functional MVP.</div>
+</section>
+<section id="page-architecture" class="hidden panel">
+<h2>Technical architecture & implementation summary</h2>
+<div class="docsection"><h3>Current implementation</h3><ul><li>Frontend: standalone HTML, CSS and JavaScript.</li><li>Analysis: browser-side JavaScript rules and keyword matching.</li><li>State: in-memory page state; pasted request is not saved persistently.</li><li>Export: browser clipboard API with fallback and local text-file download.</li><li>External services: none required for the current demo.</li></ul></div>
+<div class="docsection"><h3>Original proposed architecture</h3><ul><li>React + Tailwind CSS frontend.</li><li>Python + FastAPI backend.</li><li>LLM API returning structured JSON.</li><li>Schema validation and deterministic checks to verify evidence quotes.</li><li>Server-side API credentials; no API keys in browser code.</li></ul></div>
+<div class="warn"><b>Difference:</b> the delivered demo is a smaller standalone HTML implementation rather than the proposed React/FastAPI/LLM stack. This was chosen to keep the main user journey runnable without installing packages or configuring an API. AI integration remains future work.</div>
+</section>
+<section id="page-changes" class="hidden panel">
+<h2>Anything changed from Round 1?</h2>
+<p>Yes. The core product idea and user workflow have been retained: paste one request, classify requirements, show source phrases, flag vague wording, prepare an editable brief, checklist and questions.</p>
+<ul><li>Changed the implementation from the proposed React + Tailwind and Python + FastAPI architecture to a single standalone HTML/CSS/JavaScript file for a simpler local demo.</li><li>Used deterministic local analysis instead of a connected LLM API in this version.</li><li>Kept the original product boundary: no automatic client contact, no scope commitments and human review before sharing.</li><li>Did not add external integrations or persistent storage.</li></ul>
+<p><b>Reason:</b> make the core journey easy to open and demonstrate while avoiding API setup and server deployment dependencies. The trade-off is that the analysis is less flexible than an LLM-based implementation.</p>
+</section>
+<section id="page-testing" class="hidden panel">
+<h2>Testing details · fill with genuine results</h2>
+<p class="muted">Use this checklist while testing. Tick only after you have actually performed each test on your device.</p>
+<div id="testlist"></div>
+<div class="warn" style="margin-top:12px">Do not report a test as passed unless you have run it. Add device/browser, date, observed result and any issue in your final submission.</div>
+</section>
+<section id="page-roadmap" class="hidden panel">
+<h2>Roadmap & submission checklist</h2>
+<div class="docsection"><h3>Next three development steps</h3><ol><li>Improve extraction and classification using structured test cases; ensure evidence snippets exactly match the original request.</li><li>Add a FastAPI backend and an approved LLM provider, with server-side secrets, schema validation and clear AI/data-use disclosure.</li><li>Deploy the product, test it in a signed-out/private browser, fix usability and reliability issues, and record genuine user feedback.</li></ol></div>
+<div class="docsection"><h3>Round 2 submission items</h3><ol><li>Final working project link.</li><li>Final source-code repository.</li><li>Final product PDF.</li><li>Complete feature list.</li><li>Technical architecture and implementation summary.</li><li>Explanation of changes from the original proposal.</li><li>Testing details.</li><li>Product roadmap and future development plan.</li></ol></div>
+<div class="warn"><b>Submission reminder:</b> this HTML file is a local demo, not a public website link or source-code repository. Host it and test the public link before submitting. The organiser's email says the team leader submits once for the whole team.</div>
+</section>
+<footer>BriefReady · Team rajpootsavitur · Savitur Rajpoot & Shivanshi Pandey · Human review before client sharing</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const samples={website:"We need a modern website for our bakery as soon as possible. It should have a menu and online ordering. We want customers to see our products and contact us. Our team will provide some photos. Please make it simple and mobile friendly.",app:"Build a fitness app for our gym members. It should include workout plans, progress tracking and notifications. We need it quickly, ideally next month. The app should be easy to use. We have not decided whether it will be Android only or iOS too.",design:"We need a fresh and premium logo for our new clothing brand. Use earthy colours and make it look modern. We need a few options and final files for social media and printing. The budget and exact delivery date are not decided yet."};
+let data={items:[],questions:[],brief:"",checks:[]};
+$$('.navbtn').forEach(b=>b.onclick=()=>{$$('.navbtn').forEach(x=>x.classList.toggle('active',x===b));['app','features','architecture','changes','testing','roadmap'].forEach(p=>$('#page-'+p).classList.toggle('hidden',p!==b.dataset.page))});
+$$('[data-sample]').forEach(b=>b.onclick=()=>$('#request').value=samples[b.dataset.sample]);
+$$('[data-result]').forEach(b=>b.onclick=()=>{$$('[data-result]').forEach(x=>x.classList.toggle('active',x===b));['requirements','brief','checklist','questions'].forEach(p=>$('#'+p).classList.toggle('hidden',p!==b.dataset.result))});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function phrase(t,terms){return (t.match(/[^.!?]+[.!?]?/g)||[t]).find(s=>terms.some(w=>s.toLowerCase().includes(w)))?.trim()||''}
+function review(t){
+let items=[];function add(name,terms,vague=false){let evidence=phrase(t,terms);items.push({name,evidence,status:evidence?(vague?'unclear':'confirmed'):'missing'})}
+add('Project type',['website','web app','mobile app','application','logo','brand','design','software','platform']);
+add('Primary goal',['for our','to help','so customers','allow users','enable','we need','build','create']);
+add('Key features',['include','should have','feature','ordering','tracking','notifications','menu','contact','dashboard','payment']);
+add('Deliverables',['website','app','logo','design','pages','files','deliver']);
+add('Deadline',['by ','deadline','within','next week','next month','january','february','march','asap','quickly','soon'],true);
+add('Budget',['budget','₹','$','rs ','inr','cost','price']);
+add('Content and assets',['photos','images','content','copy','we will provide','provide the']);
+add('Platform / devices',['android','ios','mobile','desktop','web','browser']);
+add('Acceptance criteria',['approved','acceptance','test','success criteria','must pass','complete when']);
+add('Responsibilities',['our team','client will','we will provide','you will','responsible','supplied by']);
+let vague=['modern','simple','easy to use','premium','fresh','quickly','as soon as possible','asap','user-friendly','few options','some photos'].filter(w=>t.toLowerCase().includes(w));
+vague.forEach(w=>items.push({name:'Vague wording: “'+w+'”',evidence:phrase(t,[w]),status:'unclear'}));
+let map=[['Deadline','What is the exact delivery date, and are there any milestone dates?'],['Budget','What budget range has been approved?'],['Key features','Which features are essential for the first release?'],['Deliverables','How many pages, screens or final assets are expected?'],['Content and assets','Who will provide the final text, images and other assets, and by when?'],['Platform / devices','Which platforms and devices must be supported?'],['Acceptance criteria','What specific conditions will mean the project is complete and approved?'],['Responsibilities','Who will provide feedback and approve the final work?'],['Project type','What exact type of product or service should be delivered?'],['Primary goal','Who is the target audience, and what should they be able to achieve?']];
+let questions=[];map.forEach(([k,q])=>{let x=items.find(i=>i.name===k);if(!x||x.status!=='confirmed')questions.push({priority:['Deadline','Budget','Key features','Deliverables'].includes(k)?'HIGH':'FOLLOW-UP',text:q})});
+vague.forEach(w=>questions.push({priority:'FOLLOW-UP',text:'Can you share an example or reference that shows what “'+w+'” should look like?'}));
+let get=n=>items.find(x=>x.name===n&&x.status==='confirmed')?.evidence||'To be confirmed';
+let brief=`PROJECT BRIEF — DRAFT\n\nProject overview\n${get('Primary goal')}\n\nProject type\n${get('Project type')}\n\nRequirements and deliverables\n${items.filter(x=>['Key features','Deliverables'].includes(x.name)&&x.status==='confirmed').map(x=>'- '+x.evidence).join('\n')||'- To be confirmed'}\n\nTimeline\n${get('Deadline')}\n\nBudget\n${get('Budget')}\n\nContent and assets\n${get('Content and assets')}\n\nPlatform\n${get('Platform / devices')}\n\nAcceptance criteria\n${get('Acceptance criteria')}\n\nOpen decisions\n${items.filter(x=>x.status!=='confirmed').map(x=>'- '+x.name+': '+(x.status==='missing'?'To be confirmed':'Needs clarification')).join('\n')}\n\nDraft only: review and confirm all details with the client before work begins.`;
+return {items,questions,brief,checks:items.filter(x=>['Deliverables','Key features','Content and assets','Acceptance criteria'].includes(x.name)).map(x=>({label:x.name+' — '+(x.evidence||'To be confirmed'),done:false}))}}
+function render(){let c=['confirmed','unclear','missing'].map(s=>data.items.filter(x=>x.status===s).length);['cCount','uCount','mCount'].forEach((id,i)=>$('#'+id).textContent=c[i]);
+$('#requirements').innerHTML=data.items.map(x=>`<div class="item"><div class="itemtop"><div><h3>${esc(x.name)}</h3><span class="muted">${x.status==='confirmed'?'Explicit phrase found.':x.status==='unclear'?'Needs clarification.':'Not stated in the request.'}</span></div><span class="status ${x.status}">${x.status}</span></div>${x.evidence?`<div class="evidence">Source phrase: “${esc(x.evidence)}”</div>`:''}</div>`).join('');
+$('#brief').innerHTML='<label>Editable project brief</label><textarea id="briefEdit" class="briefedit">'+esc(data.brief)+'</textarea>';
+$('#checklist').innerHTML=data.checks.map((x,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${x.done?'checked':''}><span>${esc(x.label)}</span></label>`).join('');
+$('#questions').innerHTML=data.questions.map(q=>`<div class="question"><span class="priority">${q.priority}</span>${esc(q.text)}</div>`).join('')||'No open questions detected.'}
+$('#checklist').addEventListener('change',e=>{if(e.target.matches('[data-check]'))data.checks[+e.target.dataset.check].done=e.target.checked});
+$('#analyze').onclick=()=>{let t=$('#request').value.trim();if(t.length<20){alert('Please paste a little more detail (at least 20 characters).');return}data=review(t);render()};
+$('#clear').onclick=()=>{$('#request').value='';data={items:[],questions:[],brief:'',checks:[]};['requirements','brief','checklist','questions'].forEach(id=>$('#'+id).innerHTML='<p class="muted">Run a review first.</p>');['cCount','uCount','mCount'].forEach(id=>$('#'+id).textContent='—')};
+function briefText(){return $('#briefEdit')?.value||data.brief}function qText(){return data.questions.map((q,i)=>`${i+1}. [${q.priority}] ${q.text}`).join('\n')}
+async function copy(t){if(!t){alert('Run a review first.');return}try{await navigator.clipboard.writeText(t);alert('Copied.')}catch(e){let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();alert('Copied.')}}$('#copyBrief').onclick=()=>copy(briefText());$('#copyQuestions').onclick=()=>copy(qText());
+$('#export').onclick=()=>{if(!data.brief){alert('Run a review first.');return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([briefText()+'\n\nCLIENT QUESTIONS\n'+qText()],{type:'text/plain'}));a.download='BriefReady-review.txt';a.click();URL.revokeObjectURL(a.href)};
+let tests=['Open the file in Chrome with no internet connection.','Analyse the bakery sample and inspect all four result tabs.','Analyse a second request and confirm results update.','Try a very short input and confirm a clear validation message appears.','Edit the generated brief and copy it.','Tick and untick checklist items.','Copy the client questions.','Export the review as a text file.','Refresh the page and confirm no client request is retained.','Try the application in a private browser window.'];
+$('#testlist').innerHTML=tests.map((t,i)=>`<label class="check"><input type="checkbox"><span>${esc(t)}</span></label>`).join('');
+</script></body></html>
